@@ -1,0 +1,153 @@
+import SimpleHeader from '../components/SimpleHeader';
+import SimpleFooter from '../components/SimpleFooter';
+import Link from 'next/link';
+import Image from 'next/image';
+
+export default function HomePage() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <SimpleHeader />
+      
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative pt-16 pb-24">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl">
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">PREMIO ANIELLO DE VITA</h1>
+              <div className="h-1 w-24 bg-white mb-8"></div>
+              <p className="text-xl text-white text-opacity-90 mb-8 max-w-2xl">
+                Ideato da Lillo De Marco e prodotto da Cilento Music Festival. Un riconoscimento dedicato alla memoria del
+                maestro della musica tradizionale cilentana.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Link
+                  href="/download/modulo-iscrizione"
+                  className="bg-white text-festival-orange font-bold py-3 px-8 rounded-full hover:bg-opacity-90 transition-all"
+                >
+                  Iscrizione
+                </Link>
+                <Link
+                  href="/vincitori"
+                  className="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white hover:bg-opacity-10 transition-all"
+                >
+                  Vincitori
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Info Section */}
+        <section className="py-16 bg-black bg-opacity-10">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Aniello De Vita */}
+              <div className="bg-black bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+                <h2 className="text-2xl font-bold text-white mb-4">Aniello De Vita</h2>
+                <div className="h-1 w-16 bg-white mb-6"></div>
+                <p className="text-white text-opacity-90 mb-4">
+                  Aniello De Vita è stato un maestro della musica tradizionale cilentana, con oltre 30 anni di carriera
+                  dedicati alla preservazione e innovazione delle melodie folkloristiche della regione.
+                </p>
+                <p className="text-white text-opacity-90 mb-6">
+                  Nato e cresciuto nel cuore del Cilento, ha dedicato la sua vita alla preservazione e alla diffusione del
+                  patrimonio musicale della sua terra.
+                </p>
+                <Link
+                  href="/aniello-de-vita"
+                  className="bg-white text-festival-orange font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transition-all inline-block"
+                >
+                  Scopri di più
+                </Link>
+              </div>
+
+              {/* Edizioni */}
+              <div className="bg-black bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+                <h2 className="text-2xl font-bold text-white mb-4">Edizioni</h2>
+                <div className="h-1 w-16 bg-white mb-6"></div>
+                <p className="text-white text-opacity-90 mb-4">
+                  Il Premio Aniello De Vita celebra annualmente l'eredità musicale del maestro attraverso eventi, esibizioni
+                  e premiazioni dedicate alla musica popolare cilentana.
+                </p>
+                <p className="text-white text-opacity-90 mb-6">
+                  Scopri i dettagli delle edizioni passate e le informazioni sull'edizione 2024 del Premio Aniello De Vita.
+                </p>
+                <Link
+                  href="/edizioni"
+                  className="bg-white text-festival-orange font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transition-all inline-block"
+                >
+                  Tutte le edizioni
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Download Section */}
+        <section className="py-16">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl font-bold text-white mb-2 text-center">Download</h2>
+            <div className="h-1 w-16 bg-white mx-auto mb-10"></div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <div className="bg-black bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+                <h3 className="text-xl font-bold text-white mb-4">Regolamento</h3>
+                <p className="text-white text-opacity-80 mb-6">
+                  Scarica il regolamento ufficiale del Premio Aniello De Vita per l'edizione 2024.
+                </p>
+                <Link
+                  href="/download/regolamento"
+                  className="bg-white text-festival-orange font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transition-all inline-block"
+                >
+                  Scarica Regolamento
+                </Link>
+              </div>
+
+              <div className="bg-black bg-opacity-20 backdrop-blur-sm rounded-xl p-6">
+                <h3 className="text-xl font-bold text-white mb-4">Modulo Iscrizione</h3>
+                <p className="text-white text-opacity-80 mb-6">
+                  Scarica il modulo di iscrizione per partecipare al Premio Aniello De Vita 2024.
+                </p>
+                <Link
+                  href="/download/modulo-iscrizione"
+                  className="bg-white text-festival-orange font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transition-all inline-block"
+                >
+                  Scarica Modulo
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        {/* Newsletter */}
+        <section className="py-16 bg-black bg-opacity-20">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="text-3xl font-bold text-white mb-4">Resta Aggiornato</h2>
+              <p className="text-white text-opacity-80 mb-8 text-lg">
+                Iscriviti alla nostra newsletter per ricevere aggiornamenti sul Premio Aniello De Vita.
+              </p>
+              
+              <form className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                <input
+                  type="email"
+                  placeholder="La tua email"
+                  className="flex-1 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-lg px-4 py-3 text-white"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="bg-white text-festival-orange font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition-all"
+                >
+                  Iscriviti
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <SimpleFooter />
+    </div>
+  );
+}

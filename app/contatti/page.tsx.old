@@ -1,0 +1,49 @@
+"use client"
+
+export default function ContattiPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6">Contatti</h1>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <div>
+          <h2 className="text-xl font-bold mb-4">Contatti Generali</h2>
+          <p className="mb-2">Email: premioaniellodevita@libero.it</p>
+          <p className="mb-2">Email: statale_18@libero.it</p>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-bold mb-4">Sede</h2>
+          <p className="mb-2">STATALE 18 ETS</p>
+          <p className="mb-2">VIA MUNICIPIO 47 - 84060</p>
+          <p className="mb-2">MOIO DELLA CIVITELLA (SA)</p>
+          <p className="mb-2">P.IVA N. 05855000658, C.F 95018510653</p>
+          <p>MAIL: statale_18@libero.it</p>
+        </div>
+      </div>
+
+      <div className="mb-8">
+        <h2 className="text-xl font-bold mb-4">Staff</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h3 className="font-bold">Produttore Artistico</h3>
+            <p>Lillo De Marco 333-8267216</p>
+          </div>
+          <div>
+            <h3 className="font-bold">Direttore Artistico</h3>
+            <p>Cristofaro 349-0103126</p>
+          </div>
+          <div>
+            <h3 className="font-bold">Direttore Orchestra e Arrangiamenti</h3>
+            <p>Umberto Elia 339-1087811</p>
+          </div>
+          <div>
+            <h3 className="font-bold">Segreteria di Produzione</h3>
+            <p>Luisa Rizzo 340-4647802</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+

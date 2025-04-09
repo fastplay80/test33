@@ -1,0 +1,136 @@
+import Image from "next/image"
+import Link from "next/link"
+import { getSponsors } from "@/lib/sponsors"
+
+export const dynamic = "force-dynamic"
+
+export default async function SponsorPage() {
+  try {
+    // Recupera tutti gli sponsor
+    const sponsors = await getSponsors()
+
+    // Raggruppa gli sponsor per categoria
+    const sponsorsByCategory = sponsors.reduce(
+      (acc, sponsor) => {
+        if (!acc[sponsor.category]) {
+          acc[sponsor.category] = []
+        }
+        acc[sponsor.category].push(sponsor)
+        return acc
+      },
+      {} as Record<string, typeof sponsors>,
+    )
+
+    // Ordine delle categorie
+    const categoryOrder = ["main", "gold", "silver", "partner", "media", "technical", "institutional"]
+
+    // Nomi delle categorie
+    const categoryNames = {
+      main: "Main Sponsor",
+      gold: "Gold Sponsor",
+      silver: "Silver Sponsor",
+      partner: "Partner",
+      media: "Media Partner",
+      technical: "Partner Tecnici",
+      institutional: "Enti Istituzionali",
+    }
+
+    return (
+      <main className="container mx-auto px-4 py-12">
+        <h1 className="text-4xl font-bold mb-8 text-festival-orange">I Nostri Sponsor</h1>
+
+        <div className="mb-8">
+          <p className="text-lg">
+            Il Cilento Festival è reso possibile grazie al supporto dei nostri preziosi sponsor e partner. Ringraziamo
+            tutte le aziende e le organizzazioni che credono nel nostro progetto e contribuiscono alla promozione della
+            cultura e della musica nel territorio del Cilento.
+          </p>
+        </div>
+
+        {/* Sponsor logos by category */}
+        <div className="space-y-16">
+          {categoryOrder.map((category) => {
+            if (!sponsorsByCategory[category] || sponsorsByCategory[category].length === 0) {
+              return null
+            }
+
+            return (
+              <section key={category} className="bg-white rounded-lg p-6 shadow-md">
+                <h2 className="text-2xl font-semibold mb-6 text-festival-orange">
+                  {categoryNames[category as keyof typeof categoryNames]}
+                </h2>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                  {sponsorsByCategory[category].map((sponsor) => (
+                    <div
+                      key={sponsor.id}
+                      className="flex flex-col items-center p-4 border rounded-lg hover:shadow-md transition-shadow"
+                    >
+                      <div className="relative w-48 h-48 mb-4 flex items-center justify-center bg-white p-2">
+                        {sponsor.logo ? (
+                          <Image
+                            src={sponsor.logo || "/placeholder.svg"}
+                            alt={sponsor.name}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-contain"
+                            priority={category === "main" || category === "gold"}
+                          />
+                        ) : (
+                          <div className="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center">
+                            <span className="text-gray-400 text-lg font-medium">{sponsor.name.charAt(0)}</span>
+                          </div>
+                        )}
+                      </div>
+                      <h3 className="text-lg font-medium text-center">{sponsor.name}</h3>
+                      {sponsor.website && (
+                        <a
+                          href={sponsor.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:underline text-sm mt-1"
+                        >
+                          Visita il sito
+                        </a>
+                      )}
+                      {sponsor.description && (
+                        <p className="text-sm text-gray-600 text-center mt-2">{sponsor.description}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          })}
+        </div>
+
+        <div className="mt-16 bg-festival-orange bg-opacity-10 rounded-lg p-8">
+          <h2 className="text-2xl font-bold mb-4">Diventa uno Sponsor</h2>
+          <p className="mb-6">
+            Sei interessato a diventare uno sponsor del Cilento Festival? Contattaci per scoprire le opportunità di
+            partnership e i vantaggi che offriamo ai nostri sponsor.
+          </p>
+          <Link
+            href="/contatti"
+            className="inline-block bg-festival-orange text-white px-6 py-3 rounded-md hover:bg-opacity-90 transition-colors"
+          >
+            Contattaci
+          </Link>
+        </div>
+      </main>
+    )
+  } catch (error) {
+    console.error("Error in sponsor page:", error)
+    return (
+      <main className="container mx-auto px-4 py-12">
+        <h1 className="text-4xl font-bold mb-8 text-festival-orange">I Nostri Sponsor</h1>
+        <div className="bg-red-50 p-6 rounded-lg border border-red-200">
+          <p className="text-red-600">
+            Si è verificato un errore durante il caricamento degli sponsor. Riprova più tardi.
+          </p>
+        </div>
+      </main>
+    )
+  }
+}
+

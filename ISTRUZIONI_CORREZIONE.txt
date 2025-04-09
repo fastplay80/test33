@@ -1,0 +1,5 @@
+# Istruzioni per correggere il file lib/sponsors.ts 
+ 
+## 1. Correggere l'errore di sintassi alla riga 142 
+ 
+Cambiare: 

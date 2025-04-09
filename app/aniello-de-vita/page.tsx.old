@@ -1,0 +1,97 @@
+export default function AnielloDeVitaPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6">Aniello De Vita</h1>
+
+      <div className="flex flex-col md:flex-row gap-8 mb-8">
+        <div className="md:w-1/3">
+          <img src="/images/aniello-de-vita.png" alt="Aniello De Vita" className="w-full rounded-lg shadow-md" />
+        </div>
+
+        <div className="md:w-2/3">
+          <p className="mb-4">
+            Aniello De Vita è stato un maestro della musica tradizionale cilentana, con oltre 30 anni di carriera
+            dedicati alla preservazione e innovazione delle melodie folkloristiche della regione. La sua padronanza
+            della tammorra e della chitarra battente lo ha reso uno dei più importanti esponenti della musica popolare
+            del Sud Italia.
+          </p>
+          <p className="mb-4">
+            Nato e cresciuto nel cuore del Cilento, ha dedicato la sua vita alla preservazione e alla diffusione del
+            patrimonio musicale della sua terra. Cantautore, musicista e ricercatore, Aniello ha raccolto e interpretato
+            numerosi canti popolari del Cilento, contribuendo in modo significativo alla conservazione di melodie e
+            testi che rischiavano di andare perduti.
+          </p>
+          <p className="mb-4">
+            La sua voce autentica e la sua maestria con la chitarra hanno dato nuova vita a tradizioni musicali
+            secolari. Nel corso della sua carriera, ha collaborato con numerosi artisti e gruppi folk, portando la
+            musica cilentana sui palcoscenici di tutta Italia e all'estero.
+          </p>
+          <p>
+            Il Premio Aniello De Vita, istituito in suo onore, rappresenta oggi un importante riconoscimento per i
+            giovani musicisti che si dedicano alla valorizzazione della musica tradizionale cilentana, continuando così
+            il percorso tracciato dal maestro.
+          </p>
+        </div>
+      </div>
+
+      <div className="bg-transparent p-6 rounded-lg shadow-sm border border-white/20 mb-8">
+        <h2 className="text-xl font-semibold mb-4">Il Premio Aniello De Vita</h2>
+        <p className="mb-4">
+          Il Premio Aniello De Vita è dedicato alla memoria e all'opera di ANIELLO DE VITA (Moio della Civitella
+          1941-2013{" "}
+          <a
+            href="https://www.aniellodevita.it/"
+            className="text-white underline hover:text-white/80"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            www.aniellodevita.it
+          </a>
+          ), musicista, autore e compositore simbolo della cultura cilentana, considerato il fondatore della "Canzone
+          Cilentana". Grazie al suo talento e al suo impegno, De Vita ha contribuito a creare e consolidare un'identità
+          musicale unica, rappresentativa delle radici culturali della comunità cilentana.
+        </p>
+        <p className="mb-4">
+          Autore dell'inno "So' nato a lu Ciliento e me ne vanto", ufficialmente riconosciuto come inno dalla comunità
+          del Parco Nazionale del Cilento, Vallo di Diano e Alburni, con la Delibera di Giunta n.14 del 09/12/2009 (
+          <a
+            href="https://www.youtube.com/watch?v=1_SLs7up7B4"
+            className="text-white underline hover:text-white/80"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ascolta su YouTube
+          </a>
+          )
+        </p>
+        <p className="mb-4">
+          Recentemente, con la regia di Lillo De Marco, patron e ideatore del premio, la Canzone Cilentana è stata
+          iscritta all'Inventario del Patrimonio Immateriale Campano (IPIC), aggiungendo ulteriore prestigio e valore al
+          patrimonio musicale del nostro territorio. Inserita nella sezione "C" del catalogo alla voce "Espressioni" la
+          Canzone Cilentana ha ottenuto questo importante riconoscimento grazie all'iniziativa congiunta dell'organismo
+          organizzatore del premio e al Parco Nazionale del Cilento, Vallo di Diano e Alburni.
+        </p>
+        <p>
+          Questo traguardo storico rappresenta una tappa fondamentale per il territorio, richiamando riflessioni di
+          carattere antropologico e sociologico, e confermando l'obiettivo originario della candidatura: tutelare e
+          valorizzare un patrimonio culturale unico, al fine di evitare che questo elemento possa essere dimenticato.
+        </p>
+      </div>
+
+      <div className="bg-transparent p-6 rounded-lg shadow-sm border border-white/20">
+        <h2 className="text-xl font-semibold mb-4">Eredità musicale</h2>
+        <p className="mb-4">
+          L'eredità musicale di Aniello De Vita continua a vivere attraverso il premio che porta il suo nome e
+          attraverso i numerosi musicisti che si ispirano al suo lavoro. La sua ricerca e il suo impegno nella
+          preservazione delle tradizioni musicali del Cilento hanno lasciato un segno indelebile nel panorama culturale
+          della regione.
+        </p>
+        <p>
+          Ogni anno, il Premio Aniello De Vita celebra nuovi talenti che, come lui, si dedicano alla valorizzazione e
+          all'innovazione della musica tradizionale cilentana, mantenendo vivo il suo spirito e la sua passione.
+        </p>
+      </div>
+    </div>
+  )
+}
+

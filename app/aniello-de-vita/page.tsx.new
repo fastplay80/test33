@@ -1,0 +1,19 @@
+import { getContent } from '@/lib/content' 
+import Link from 'next/link' 
+import { isAuthenticated } from '@/lib/auth' 
+import { Edit } from 'lucide-react' 
+ 
+// Componente per il contenuto modificabile 
+function EditableContent({ contentId, isAdmin, fallbackContent = '' }) { 
+  return ( 
+export default async function AnielloDeVitaPage() { 
+  // Verifica se l'utente Š autenticato 
+  const isAdmin = await isAuthenticated() 
+ 
+  // Carica il contenuto dal sistema di gestione dei contenuti 
+  const bioContent = await getContent('aniello-de-vita-bio') 
+  const premioContent = await getContent('premio-aniello-de-vita') 
+  const ereditaContent = await getContent('eredita-musicale') 
+ 
+  // Contenuto predefinito se non esiste nel CMS 
+  return ( 
